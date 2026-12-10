@@ -73,6 +73,12 @@ two fully live runs above measure live throughput.
 **Determinism:** re-grading recorded candidates reproduced every stored verdict and hidden-pass count:
 **0 mismatches in 1,391 re-gradings** (5 runs × 107, plus throughput sweeps). CI re-checks this on a Linux runner.
 
+**Task fix after the first CI run:** on GitHub's x86_64 runner, the human reference for `cc-1598_f` timed out
+on 3 tests at the 6 s per-test limit (it needs 4.2 s on the M5 Pro VM). That task's limit is now 17 s
+(4× the reference; `scripts/fix_slow_contest_tasks.py`, and the builder now does this automatically). Every
+model candidate for that task finishes in under 0.9 s, and re-grading all 5 runs after the change gave 0
+verdict changes.
+
 ## Isolation (results/isolation-cellblock.json vs results/isolation-local.json)
 
 | probe | cellblock | unsandboxed subprocess |

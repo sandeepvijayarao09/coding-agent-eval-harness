@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import math
 import random
 import re
 import secrets
@@ -93,12 +94,14 @@ async def build(raw: Path, out: Path, ex: Executor, n_tasks: int = 30, max_hidde
     async def try_one(r, pub, hid):
         hid = hid[: max_hidden * 2]
         tests = pub + hid
+        runs_by_sol = {}
         async with sem:
             best = None
             for sol in r["py3"]:
                 runs = await _run_program(ex, sol, [i for i, _ in tests], per_test_s)
                 if runs is None:
                     continue
+                runs_by_sol[sol] = runs
                 ok = [run.get("rc") == 0 and normalise(run.get("stdout", "")) == normalise(o)
                       for run, (_, o) in zip(runs, tests)]
                 if best is None or sum(ok) > sum(best[1]):
@@ -114,9 +117,12 @@ async def build(raw: Path, out: Path, ex: Executor, n_tasks: int = 30, max_hidde
         if len(kept) < 5:
             return None
         tl = r["time_limit"] or {}
+        # Per-test limit with headroom for slower CI machines: >= 4x the reference's slowest kept test.
+        ref_ms = max((run.get("ms", 0) for run in (runs_by_sol.get(sol) or [])), default=0)
+        timeout = max(per_test_s, math.ceil(4 * ref_ms / 1000))
         return Task(id="cc-" + r["name"].split(".")[0].strip().lower().replace(" ", "-"), kind="stdio",
                     category="contest", prompt=r["description"],
-                    difficulty=str(r["cf_rating"]), title=r["name"], timeout_s=per_test_s,
+                    difficulty=str(r["cf_rating"]), title=r["name"], timeout_s=timeout,
                     visible_io=[{"args": i, "expected": o} for i, o in pub],
                     hidden_inputs=[i for i, _ in kept], hidden_expected=[o for _, o in kept], reference=sol,
                     source=f"deepmind/code_contests test: {r['name']} (cf_rating {r['cf_rating']}, "
