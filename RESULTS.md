@@ -117,7 +117,7 @@ Rule: fail if the pass rate drops more than 5 points, or if the paired 95% CI of
 |---|---|
 | Sensitivity on the Sonnet baseline (flip k passed tasks to failed, 20 random draws per k) | k ≤ 3 (≤ 2.8 pts): passes in 20/20; **k ≥ 4 (3.7 pts): fails in 20/20** |
 | Real swap: baseline haiku+repair1 → candidate sonnet | **FAIL** (drop 6.5 pts, CI [+0.9, +13.1]; 9 lost, 2 gained) |
-| Replay of Sonnet vs its committed run (CI job, inside cellblock on GitHub's x86_64 runner) | see the Actions tab; expected PASS with 0 drop |
+| Replay of Sonnet vs its committed run (CI job, inside cellblock on GitHub's x86_64 Ubuntu 24.04 runner) | **PASS**: 87.9% reproduced exactly (drop 0.0), 107/107 tasks valid, sandbox tests 2/2 (run 48459714041) |
 
 ## Not measured / TBD
 
