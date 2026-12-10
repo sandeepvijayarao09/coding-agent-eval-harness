@@ -1,0 +1,12 @@
+{
+  "id": "bugfix-semver-compare",
+  "kind": "repo",
+  "category": "bugfix",
+  "difficulty": "medium",
+  "title": "Prerelease versions sort in the wrong order",
+  "prompt": "**Bug: `semver.compare` gets Semantic Versioning 2.0.0 precedence wrong for prerelease versions**\n\nOur release tooling sorts tags with `semver.sort_versions` and picks the newest with `semver.max_version`, but `1.0.0-alpha` is currently reported as *newer* than `1.0.0`, and `1.0.0-rc.10` sorts before `1.0.0-rc.2`.\n\n`compare(a, b)` takes two version strings and must return exactly `-1` if `a` has lower precedence, `0` if equal precedence and `1` if higher, following SemVer 2.0.0 section 11:\n\n1. Compare MAJOR, MINOR, PATCH numerically (`1.10.0` > `1.9.0`).\n2. When the cores are equal, a version **without** a prerelease has *higher* precedence than one with a prerelease (`1.0.0-alpha` < `1.0.0`).\n3. Two prereleases are compared identifier by identifier (dot-separated), left to right:\n   - identifiers consisting only of digits are compared **numerically** (`alpha.2` < `alpha.10`);\n   - identifiers with letters or hyphens are compared lexically in ASCII order (`alpha` < `beta`, `Beta` < `alpha` because uppercase sorts first);\n   - a numeric identifier always has lower precedence than a non-numeric one (`1.0.0-1` < `1.0.0-alpha`);\n   - if all shared identifiers are equal, the version with more identifiers is higher (`1.0.0-alpha` < `1.0.0-alpha.1`).\n4. Build metadata (`+...`) is ignored entirely: `compare(\"1.0.0+a\", \"1.0.0+b\") == 0`.\n\nSo the full chain `1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-alpha.beta < 1.0.0-beta < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0` must hold.\n\n`sort_versions(versions)` returns a new list ascending by precedence and must be stable (versions of equal precedence keep their input order). `max_version(versions)` returns the original string of the highest version; on ties the first one in the input wins. Strings that are not valid versions must keep raising `errors.InvalidVersion` (a `ValueError` subclass). Please don't change the public API.\n",
+  "editable": [
+    "semver.py"
+  ],
+  "timeout_s": 10
+}

@@ -1,0 +1,907 @@
+{
+  "generated": "2026-12-09T17:00:00Z",
+  "title": "Coding Agent Eval Harness (SAMPLE DATA)",
+  "sample": true,
+  "runs": [
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "agent": "fake-agent-alpha",
+      "model": "demo-model-large",
+      "created": "2026-12-01T09:00:00Z",
+      "n_tasks": 20,
+      "pass_rate": 0.9,
+      "ci": [
+        0.699,
+        0.9721
+      ],
+      "by_category": {
+        "function": {
+          "n": 7,
+          "pass_rate": 0.8571,
+          "ci": [
+            0.4869,
+            0.9743
+          ]
+        },
+        "bugfix": {
+          "n": 7,
+          "pass_rate": 0.8571,
+          "ci": [
+            0.4869,
+            0.9743
+          ]
+        },
+        "feature": {
+          "n": 6,
+          "pass_rate": 1.0,
+          "ci": [
+            0.6097,
+            1.0
+          ]
+        }
+      },
+      "tasks_per_hour": 109.59,
+      "cost_usd": 1.31,
+      "wall_s": 657.0
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "agent": "fake-agent-beta",
+      "model": "demo-model-medium",
+      "created": "2026-12-03T09:00:00Z",
+      "n_tasks": 20,
+      "pass_rate": 0.55,
+      "ci": [
+        0.3421,
+        0.7418
+      ],
+      "by_category": {
+        "function": {
+          "n": 7,
+          "pass_rate": 0.7143,
+          "ci": [
+            0.3589,
+            0.9178
+          ]
+        },
+        "bugfix": {
+          "n": 7,
+          "pass_rate": 0.5714,
+          "ci": [
+            0.2505,
+            0.8418
+          ]
+        },
+        "feature": {
+          "n": 6,
+          "pass_rate": 0.3333,
+          "ci": [
+            0.0968,
+            0.7
+          ]
+        }
+      },
+      "tasks_per_hour": 98.08,
+      "cost_usd": null,
+      "wall_s": 734.1
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "agent": "fake-agent-alpha",
+      "model": "demo-model-large-v2",
+      "created": "2026-12-05T09:00:00Z",
+      "n_tasks": 20,
+      "pass_rate": 0.7,
+      "ci": [
+        0.481,
+        0.8545
+      ],
+      "by_category": {
+        "function": {
+          "n": 7,
+          "pass_rate": 0.7143,
+          "ci": [
+            0.3589,
+            0.9178
+          ]
+        },
+        "bugfix": {
+          "n": 7,
+          "pass_rate": 0.8571,
+          "ci": [
+            0.4869,
+            0.9743
+          ]
+        },
+        "feature": {
+          "n": 6,
+          "pass_rate": 0.5,
+          "ci": [
+            0.1876,
+            0.8124
+          ]
+        }
+      },
+      "tasks_per_hour": 123.56,
+      "cost_usd": 1.09,
+      "wall_s": 582.7
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "function/parse-iso-duration",
+      "category": "function",
+      "difficulty": "hard",
+      "title": "FAKE: parse iso duration"
+    },
+    {
+      "task_id": "function/roman-numerals",
+      "category": "function",
+      "difficulty": "easy",
+      "title": "FAKE: roman numerals"
+    },
+    {
+      "task_id": "function/lru-cache",
+      "category": "function",
+      "difficulty": "medium",
+      "title": "FAKE: lru cache"
+    },
+    {
+      "task_id": "function/flatten-nested",
+      "category": "function",
+      "difficulty": null,
+      "title": "FAKE: flatten nested"
+    },
+    {
+      "task_id": "function/slugify-unicode",
+      "category": "function",
+      "difficulty": "easy",
+      "title": "FAKE: slugify unicode"
+    },
+    {
+      "task_id": "function/interval-merge",
+      "category": "function",
+      "difficulty": "medium",
+      "title": "FAKE: interval merge"
+    },
+    {
+      "task_id": "function/csv-quote-escape",
+      "category": "function",
+      "difficulty": "hard",
+      "title": "FAKE: csv quote escape"
+    },
+    {
+      "task_id": "bugfix/off-by-one-pagination",
+      "category": "bugfix",
+      "difficulty": "easy",
+      "title": "FAKE: off by one pagination"
+    },
+    {
+      "task_id": "bugfix/tz-naive-compare",
+      "category": "bugfix",
+      "difficulty": "medium",
+      "title": "FAKE: tz naive compare"
+    },
+    {
+      "task_id": "bugfix/race-in-counter",
+      "category": "bugfix",
+      "difficulty": "hard",
+      "title": "FAKE: race in counter"
+    },
+    {
+      "task_id": "bugfix/utf8-truncate",
+      "category": "bugfix",
+      "difficulty": null,
+      "title": "FAKE: utf8 truncate"
+    },
+    {
+      "task_id": "bugfix/float-sum-drift",
+      "category": "bugfix",
+      "difficulty": "medium",
+      "title": "FAKE: float sum drift"
+    },
+    {
+      "task_id": "bugfix/mutable-default-arg",
+      "category": "bugfix",
+      "difficulty": "hard",
+      "title": "FAKE: mutable default arg"
+    },
+    {
+      "task_id": "bugfix/regex-catastrophic",
+      "category": "bugfix",
+      "difficulty": "easy",
+      "title": "FAKE: regex catastrophic"
+    },
+    {
+      "task_id": "feature/add-retry-backoff",
+      "category": "feature",
+      "difficulty": "medium",
+      "title": "FAKE: add retry backoff"
+    },
+    {
+      "task_id": "feature/cli-json-output",
+      "category": "feature",
+      "difficulty": "hard",
+      "title": "FAKE: cli json output"
+    },
+    {
+      "task_id": "feature/config-env-override",
+      "category": "feature",
+      "difficulty": "easy",
+      "title": "FAKE: config env override"
+    },
+    {
+      "task_id": "feature/rate-limiter",
+      "category": "feature",
+      "difficulty": null,
+      "title": "FAKE: rate limiter"
+    },
+    {
+      "task_id": "feature/pagination-cursor",
+      "category": "feature",
+      "difficulty": "hard",
+      "title": "FAKE: pagination cursor"
+    },
+    {
+      "task_id": "feature/dry-run-flag",
+      "category": "feature",
+      "difficulty": "easy",
+      "title": "FAKE: dry run flag"
+    }
+  ],
+  "results": [
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "function/parse-iso-duration",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 4,
+      "wall_ms": 28101.0,
+      "killed_by": "network-policy",
+      "cost_usd": 0.0141
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "function/roman-numerals",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 90264.8,
+      "killed_by": null,
+      "cost_usd": 0.0451
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "function/lru-cache",
+      "passed": true,
+      "hidden_passed": 8,
+      "hidden_total": 8,
+      "wall_ms": 196421.4,
+      "killed_by": null,
+      "cost_usd": 0.0982
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "function/flatten-nested",
+      "passed": true,
+      "hidden_passed": 8,
+      "hidden_total": 8,
+      "wall_ms": 220326.0,
+      "killed_by": null,
+      "cost_usd": 0.1102
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "function/slugify-unicode",
+      "passed": true,
+      "hidden_passed": 4,
+      "hidden_total": 4,
+      "wall_ms": 62456.7,
+      "killed_by": null,
+      "cost_usd": 0.0312
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "function/interval-merge",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 165838.0,
+      "killed_by": null,
+      "cost_usd": 0.0829
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "function/csv-quote-escape",
+      "passed": true,
+      "hidden_passed": 4,
+      "hidden_total": 4,
+      "wall_ms": 205742.1,
+      "killed_by": null,
+      "cost_usd": 0.1029
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "bugfix/off-by-one-pagination",
+      "passed": true,
+      "hidden_passed": 4,
+      "hidden_total": 4,
+      "wall_ms": 99670.9,
+      "killed_by": null,
+      "cost_usd": 0.0498
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "bugfix/tz-naive-compare",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 117946.7,
+      "killed_by": null,
+      "cost_usd": 0.059
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "bugfix/race-in-counter",
+      "passed": true,
+      "hidden_passed": 5,
+      "hidden_total": 5,
+      "wall_ms": 174164.4,
+      "killed_by": null,
+      "cost_usd": 0.0871
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "bugfix/utf8-truncate",
+      "passed": true,
+      "hidden_passed": 4,
+      "hidden_total": 4,
+      "wall_ms": 229302.1,
+      "killed_by": null,
+      "cost_usd": 0.1147
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "bugfix/float-sum-drift",
+      "passed": true,
+      "hidden_passed": 5,
+      "hidden_total": 5,
+      "wall_ms": 202138.9,
+      "killed_by": null,
+      "cost_usd": 0.1011
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "bugfix/mutable-default-arg",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 8,
+      "wall_ms": 133223.3,
+      "killed_by": null,
+      "cost_usd": 0.0666
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "bugfix/regex-catastrophic",
+      "passed": true,
+      "hidden_passed": 10,
+      "hidden_total": 10,
+      "wall_ms": 234802.5,
+      "killed_by": null,
+      "cost_usd": 0.1174
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "feature/add-retry-backoff",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 73877.1,
+      "killed_by": null,
+      "cost_usd": 0.0369
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "feature/cli-json-output",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 149614.5,
+      "killed_by": null,
+      "cost_usd": 0.0748
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "feature/config-env-override",
+      "passed": true,
+      "hidden_passed": 10,
+      "hidden_total": 10,
+      "wall_ms": 63807.6,
+      "killed_by": null,
+      "cost_usd": 0.0319
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "feature/rate-limiter",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 88701.7,
+      "killed_by": null,
+      "cost_usd": 0.0444
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "feature/pagination-cursor",
+      "passed": true,
+      "hidden_passed": 8,
+      "hidden_total": 8,
+      "wall_ms": 69002.5,
+      "killed_by": null,
+      "cost_usd": 0.0345
+    },
+    {
+      "run_id": "run-2026-12-01-alpha",
+      "task_id": "feature/dry-run-flag",
+      "passed": true,
+      "hidden_passed": 10,
+      "hidden_total": 10,
+      "wall_ms": 22755.0,
+      "killed_by": null,
+      "cost_usd": 0.0114
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "function/parse-iso-duration",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 4,
+      "wall_ms": 142704.1,
+      "killed_by": null,
+      "cost_usd": 0.0285
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "function/roman-numerals",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 103029.1,
+      "killed_by": null,
+      "cost_usd": 0.0206
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "function/lru-cache",
+      "passed": true,
+      "hidden_passed": 5,
+      "hidden_total": 5,
+      "wall_ms": 169320.5,
+      "killed_by": null,
+      "cost_usd": null
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "function/flatten-nested",
+      "passed": true,
+      "hidden_passed": 5,
+      "hidden_total": 5,
+      "wall_ms": 113035.5,
+      "killed_by": null,
+      "cost_usd": 0.0226
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "function/slugify-unicode",
+      "passed": true,
+      "hidden_passed": 8,
+      "hidden_total": 8,
+      "wall_ms": 41115.9,
+      "killed_by": null,
+      "cost_usd": 0.0082
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "function/interval-merge",
+      "passed": true,
+      "hidden_passed": 4,
+      "hidden_total": 4,
+      "wall_ms": 216296.5,
+      "killed_by": null,
+      "cost_usd": 0.0433
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "function/csv-quote-escape",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 8,
+      "wall_ms": 195141.7,
+      "killed_by": null,
+      "cost_usd": 0.039
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "bugfix/off-by-one-pagination",
+      "passed": true,
+      "hidden_passed": 8,
+      "hidden_total": 8,
+      "wall_ms": 226959.5,
+      "killed_by": null,
+      "cost_usd": 0.0454
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "bugfix/tz-naive-compare",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 119298.8,
+      "killed_by": null,
+      "cost_usd": 0.0239
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "bugfix/race-in-counter",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 5,
+      "wall_ms": 138347.3,
+      "killed_by": null,
+      "cost_usd": 0.0277
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "bugfix/utf8-truncate",
+      "passed": false,
+      "hidden_passed": 3,
+      "hidden_total": 5,
+      "wall_ms": 119337.3,
+      "killed_by": null,
+      "cost_usd": 0.0239
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "bugfix/float-sum-drift",
+      "passed": true,
+      "hidden_passed": 8,
+      "hidden_total": 8,
+      "wall_ms": 223924.6,
+      "killed_by": null,
+      "cost_usd": 0.0448
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "bugfix/mutable-default-arg",
+      "passed": false,
+      "hidden_passed": 3,
+      "hidden_total": 8,
+      "wall_ms": 124436.0,
+      "killed_by": null,
+      "cost_usd": 0.0249
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "bugfix/regex-catastrophic",
+      "passed": true,
+      "hidden_passed": 8,
+      "hidden_total": 8,
+      "wall_ms": 129263.1,
+      "killed_by": null,
+      "cost_usd": 0.0259
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "feature/add-retry-backoff",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 8,
+      "wall_ms": 165033.5,
+      "killed_by": null,
+      "cost_usd": 0.033
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "feature/cli-json-output",
+      "passed": false,
+      "hidden_passed": 6,
+      "hidden_total": 8,
+      "wall_ms": 78476.9,
+      "killed_by": null,
+      "cost_usd": 0.0157
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "feature/config-env-override",
+      "passed": false,
+      "hidden_passed": 3,
+      "hidden_total": 5,
+      "wall_ms": 21362.3,
+      "killed_by": null,
+      "cost_usd": 0.0043
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "feature/rate-limiter",
+      "passed": true,
+      "hidden_passed": 4,
+      "hidden_total": 4,
+      "wall_ms": 154191.5,
+      "killed_by": null,
+      "cost_usd": 0.0308
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "feature/pagination-cursor",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 6,
+      "wall_ms": 300000.0,
+      "killed_by": "timeout",
+      "cost_usd": 0.06
+    },
+    {
+      "run_id": "run-2026-12-03-beta",
+      "task_id": "feature/dry-run-flag",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 154955.1,
+      "killed_by": null,
+      "cost_usd": 0.031
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "function/parse-iso-duration",
+      "passed": true,
+      "hidden_passed": 10,
+      "hidden_total": 10,
+      "wall_ms": 128172.7,
+      "killed_by": null,
+      "cost_usd": 0.0598
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "function/roman-numerals",
+      "passed": true,
+      "hidden_passed": 4,
+      "hidden_total": 4,
+      "wall_ms": 101601.0,
+      "killed_by": null,
+      "cost_usd": 0.0474
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "function/lru-cache",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 5,
+      "wall_ms": 28289.7,
+      "killed_by": null,
+      "cost_usd": 0.0132
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "function/flatten-nested",
+      "passed": true,
+      "hidden_passed": 4,
+      "hidden_total": 4,
+      "wall_ms": 162025.4,
+      "killed_by": null,
+      "cost_usd": 0.0756
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "function/slugify-unicode",
+      "passed": true,
+      "hidden_passed": 4,
+      "hidden_total": 4,
+      "wall_ms": 158423.4,
+      "killed_by": null,
+      "cost_usd": 0.0739
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "function/interval-merge",
+      "passed": true,
+      "hidden_passed": 5,
+      "hidden_total": 5,
+      "wall_ms": 155655.8,
+      "killed_by": null,
+      "cost_usd": 0.0726
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "function/csv-quote-escape",
+      "passed": false,
+      "hidden_passed": 3,
+      "hidden_total": 5,
+      "wall_ms": 119436.4,
+      "killed_by": null,
+      "cost_usd": 0.0557
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "bugfix/off-by-one-pagination",
+      "passed": true,
+      "hidden_passed": 5,
+      "hidden_total": 5,
+      "wall_ms": 200014.8,
+      "killed_by": null,
+      "cost_usd": 0.0933
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "bugfix/tz-naive-compare",
+      "passed": true,
+      "hidden_passed": 8,
+      "hidden_total": 8,
+      "wall_ms": 125416.0,
+      "killed_by": null,
+      "cost_usd": 0.0585
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "bugfix/race-in-counter",
+      "passed": true,
+      "hidden_passed": 10,
+      "hidden_total": 10,
+      "wall_ms": 80809.6,
+      "killed_by": null,
+      "cost_usd": 0.0377
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "bugfix/utf8-truncate",
+      "passed": true,
+      "hidden_passed": 4,
+      "hidden_total": 4,
+      "wall_ms": 202914.0,
+      "killed_by": null,
+      "cost_usd": 0.0947
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "bugfix/float-sum-drift",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 82935.5,
+      "killed_by": null,
+      "cost_usd": 0.0387
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "bugfix/mutable-default-arg",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 4,
+      "wall_ms": 81557.7,
+      "killed_by": null,
+      "cost_usd": 0.0381
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "bugfix/regex-catastrophic",
+      "passed": true,
+      "hidden_passed": 6,
+      "hidden_total": 6,
+      "wall_ms": 27020.9,
+      "killed_by": null,
+      "cost_usd": 0.0126
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "feature/add-retry-backoff",
+      "passed": true,
+      "hidden_passed": 10,
+      "hidden_total": 10,
+      "wall_ms": 160486.0,
+      "killed_by": null,
+      "cost_usd": 0.0749
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "feature/cli-json-output",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 4,
+      "wall_ms": 94003.8,
+      "killed_by": "network-policy",
+      "cost_usd": 0.0439
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "feature/config-env-override",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 5,
+      "wall_ms": 214729.7,
+      "killed_by": "network-policy",
+      "cost_usd": 0.1002
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "feature/rate-limiter",
+      "passed": true,
+      "hidden_passed": 10,
+      "hidden_total": 10,
+      "wall_ms": 49852.4,
+      "killed_by": null,
+      "cost_usd": 0.0233
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "feature/pagination-cursor",
+      "passed": false,
+      "hidden_passed": 0,
+      "hidden_total": 4,
+      "wall_ms": 97088.4,
+      "killed_by": null,
+      "cost_usd": 0.0453
+    },
+    {
+      "run_id": "run-2026-12-05-alpha-v2",
+      "task_id": "feature/dry-run-flag",
+      "passed": true,
+      "hidden_passed": 5,
+      "hidden_total": 5,
+      "wall_ms": 60415.5,
+      "killed_by": null,
+      "cost_usd": 0.0282
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "run-2026-12-01-alpha",
+      "b": "run-2026-12-03-beta",
+      "diff": 0.35,
+      "ci": [
+        0.141,
+        0.559
+      ],
+      "p_value": 0.0156,
+      "n_tasks": 20,
+      "a_only": 7,
+      "b_only": 0
+    },
+    {
+      "a": "run-2026-12-01-alpha",
+      "b": "run-2026-12-05-alpha-v2",
+      "diff": 0.2,
+      "ci": [
+        -0.0235,
+        0.4235
+      ],
+      "p_value": 0.2188,
+      "n_tasks": 20,
+      "a_only": 5,
+      "b_only": 1
+    },
+    {
+      "a": "run-2026-12-05-alpha-v2",
+      "b": "run-2026-12-03-beta",
+      "diff": 0.15,
+      "ci": [
+        -0.059,
+        0.359
+      ],
+      "p_value": 0.375,
+      "n_tasks": 20,
+      "a_only": 4,
+      "b_only": 1
+    }
+  ],
+  "gate": {
+    "baseline": "run-2026-12-01-alpha",
+    "candidate": "run-2026-12-05-alpha-v2",
+    "drop": 0.2,
+    "ci": [
+      -0.0235,
+      0.4235
+    ],
+    "max_drop": 0.05,
+    "status": "fail",
+    "reason": "Candidate pass rate dropped 20.0 pp vs baseline; exceeds allowed 5.0 pp"
+  }
+}

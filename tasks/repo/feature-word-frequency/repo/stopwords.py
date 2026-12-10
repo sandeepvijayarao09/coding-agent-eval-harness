@@ -1,0 +1,8 @@
+"""A small default English stop-word list."""
+
+DEFAULT_STOPWORDS = frozenset(
+    """
+    a an and are as at be but by for from has have he her his i in is it its
+    of on or our she that the their them they this to was we were will with you your
+    """.split()
+)

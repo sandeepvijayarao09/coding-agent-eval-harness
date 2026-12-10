@@ -1,0 +1,12 @@
+{
+  "id": "feature-rle-digits",
+  "kind": "repo",
+  "category": "feature",
+  "difficulty": "hard",
+  "title": "Support digits and backslashes in run-length encoding",
+  "prompt": "**Feature request: let `rle.encode` handle any text, including digits**\n\n`rle.encode` writes each run as `<count><char>` (the count is omitted when it is 1, e.g. `\"aaab\" -> \"3ab\"`), which is ambiguous for digits, so today it simply raises `ValueError` when the input contains a digit. We need to encode arbitrary strings (log lines full of numbers). Please extend `rle.py` with a backslash escape:\n\n**Encoding** (`encode(text) -> str`)\n* Runs are maximal sequences of the same character, as today. A run of length 1 is written as just the character; a run of length n >= 2 as the decimal count followed by the character (`\"a\" * 12 -> \"12a\"`).\n* If the run's character is an **ASCII digit `0`-`9` or a backslash `\\`**, the character is written as `\\` followed by that character (the count, if any, goes before the backslash): `\"1\" -> \"\\1\"`, `\"1111\" -> \"4\\1\"`, `\"\\\\\" (one backslash) -> \"\\\\\"` (two backslashes), `\"aa11\" -> \"2a2\\1\"`.\n* Every other character, including newlines and non-ASCII numerals such as `\"٣\"` (ARABIC-INDIC DIGIT THREE) or `\"²\"`, is an ordinary character and is never escaped: `\"٣٣\" -> \"2٣\"`.\n* `encode(\"\") == \"\"`. It must no longer raise for digits.\n\n**Decoding** (`decode(data) -> str`)\n* A count is a maximal run of **ASCII** digits `0`-`9` (non-ASCII numerals are ordinary characters, never part of a count). It must be followed by the character it repeats - either an ordinary character or an escape.\n* `\\` followed by any single character means that character literally (so `\"\\x\"` decodes to `\"x\"`).\n* `ValueError` for: a count at the end of the input (`\"3\"`), a trailing lone backslash (`\"a\\\"`), and - as today - counts `0` or `1` or with a leading zero (`\"0a\"`, `\"1a\"`, `\"03a\"`).\n* `decode(encode(s)) == s` for every string `s`.\n\n`stream.py` (helpers built on top) should keep working without changes.\n",
+  "editable": [
+    "rle.py"
+  ],
+  "timeout_s": 10
+}

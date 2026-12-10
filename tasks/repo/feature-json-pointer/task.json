@@ -1,0 +1,12 @@
+{
+  "id": "feature-json-pointer",
+  "kind": "repo",
+  "category": "feature",
+  "difficulty": "hard",
+  "title": "Add set_value and format_pointer to the JSON Pointer module",
+  "prompt": "**Feature request: write support for JSON Pointers (RFC 6901)**\n\n`pointer.py` can already *read* a document with `get(doc, pointer)` and split pointers with `parse_pointer`. We now need to *write* through pointers and to build pointers from key paths. Please add two functions to `pointer.py` (keep the existing ones working as they are):\n\n### `format_pointer(tokens) -> str`\nThe inverse of `parse_pointer`. Each token (a `str`) is escaped by replacing `~` with `~0` and **then** `/` with `~1`, and prefixed with `/`. `format_pointer([]) == \"\"`, `format_pointer([\"a/b\", \"m~n\"]) == \"/a~1b/m~0n\"`, `format_pointer([\"\"]) == \"/\"`. A token that literally contains `~1` must round-trip: `format_pointer([\"~1\"]) == \"/~01\"`. For every list of string tokens, `parse_pointer(format_pointer(tokens)) == tokens`.\n\n### `set_value(doc, pointer, value)`\nSets the location referenced by `pointer` to `value`, **mutating `doc` in place**, and returns the resulting document.\n\n* `pointer == \"\"` refers to the whole document: `doc` is left untouched and `value` is returned.\n* Otherwise all tokens except the last are resolved exactly like `get` does (so a missing intermediate key, an out-of-range index, or descending into a scalar raises `errors.PointerError`). Intermediate containers are **never** created.\n* If the parent is a `dict`, the last token is the key: it is added or replaced.\n* If the parent is a `list`, the last token must be `-` (append), or an array index written as `0` or a decimal number without leading zeros. An index `< len` replaces that element, an index equal to `len` appends, anything larger raises `PointerError`. Tokens like `01`, `-1`, `+1`, `1.0` or `x` raise `PointerError`.\n* If the parent is anything else (number, string, `None`, ...) raise `PointerError`.\n* Malformed pointers (not starting with `/`, bad `~` escapes) raise `PointerError` exactly like `parse_pointer` already does.\n\nExample: `set_value({\"a\": [1, 2]}, \"/a/-\", 3)` returns the same dict object, now `{\"a\": [1, 2, 3]}`.\n",
+  "editable": [
+    "pointer.py"
+  ],
+  "timeout_s": 10
+}

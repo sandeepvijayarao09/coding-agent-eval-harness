@@ -1,0 +1,84 @@
+:root {
+  --fg: #1d232b;
+  --muted: #66707c;
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --border: #dfe3e8;
+  --pass: #2e9e5b;
+  --fail: #d64545;
+  --amber: #e8a33d;
+  --accent: #3b6fd8;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+h2 { font-size: 1.1rem; margin: 0 0 10px; }
+h3 { margin: 0; font-size: 1rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; }
+section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-top: 16px; }
+section.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+section.grid-2 > * { min-width: 0; }
+section.grid-2.wide-left { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); }
+@media (max-width: 1100px) { section.grid-2, section.grid-2.wide-left { grid-template-columns: 1fr; } }
+footer { margin-top: 24px; text-align: center; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.8rem; }
+
+.banner {
+  margin-top: 10px; padding: 10px 14px; border-radius: 6px;
+  background: #fff4dc; border: 1px solid var(--amber); color: #6b4a07;
+}
+
+.table-scroll, .chart-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+th { font-weight: 600; background: #fafbfc; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.compact { margin-top: 8px; width: auto; }
+button.sort { all: unset; cursor: pointer; }
+button.sort:hover { color: var(--accent); }
+
+tr.sig td { background: #eef8f1; }
+tr.sig-neg td { background: #fdeeee; }
+.badge { margin-left: 6px; padding: 1px 6px; border-radius: 10px; font-size: 0.7rem; background: var(--pass); color: #fff; }
+tr.sig-neg .badge { background: var(--fail); }
+
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.legend { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 6px; font-size: 0.9rem; }
+.tag { margin-left: 6px; font-size: 0.7rem; padding: 0 5px; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); }
+
+svg.chart { display: block; max-width: none; font-size: 11px; }
+svg.chart .grid { stroke: #eceff3; }
+svg.chart .baseline { stroke: #9aa3ad; }
+svg.chart .axis { fill: var(--muted); }
+svg.chart .group-label { fill: var(--fg); font-weight: 600; }
+svg.chart .value { fill: var(--fg); font-size: 10px; }
+svg.chart .whisker line { stroke: #1d232b; stroke-width: 1.4; }
+
+.card { border: 1px solid var(--border); border-radius: 8px; padding: 14px; max-width: 640px; }
+.gate-pass { border-left: 6px solid var(--pass); }
+.gate-fail { border-left: 6px solid var(--fail); }
+.gate-head { display: flex; justify-content: space-between; align-items: center; }
+.status { font-weight: 700; padding: 2px 10px; border-radius: 4px; color: #fff; }
+.status.ok { background: var(--pass); }
+.status.bad { background: var(--fail); }
+.gate dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0; font-size: 0.9rem; }
+.gate dt { color: var(--muted); }
+.gate dd { margin: 0; font-variant-numeric: tabular-nums; }
+.gate .reason { margin: 0; font-size: 0.9rem; }
+
+table.matrix th.run-col { font-size: 0.75rem; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+table.matrix td.cell-td { padding: 3px 6px; text-align: center; }
+table.matrix .cell {
+  display: inline-block; min-width: 56px; padding: 3px 6px; border-radius: 4px;
+  color: #fff; font-size: 0.75rem; font-variant-numeric: tabular-nums; cursor: help;
+}
+table.matrix tr.disagree td:first-child { box-shadow: inset 3px 0 0 var(--amber); }

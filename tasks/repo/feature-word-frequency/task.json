@@ -1,0 +1,12 @@
+{
+  "id": "feature-word-frequency",
+  "kind": "repo",
+  "category": "feature",
+  "difficulty": "easy",
+  "title": "Add top_words() with stable tie-breaking and stopwords",
+  "prompt": "**Feature request: `wordfreq.top_words(text, n, stopwords=None)`**\n\n`wordfreq.py` can tokenize text and count words. For the dashboard we need the most frequent words. Please add:\n\n```python\ntop_words(text, n, stopwords=None) -> list[tuple[str, int]]\n```\n\n* Words come from the existing `tokenize` (lowercased; keep it unchanged).\n* Returns at most `n` `(word, count)` tuples, sorted by **count descending**, and for equal counts **alphabetically ascending** by word (so results never depend on input order).\n* `n == 0` returns `[]`; if `n` is larger than the number of distinct words, all of them are returned. A negative `n` raises `ValueError`.\n* `stopwords` is an optional iterable of words to exclude; the comparison is case-insensitive (`stopwords=[\"The\"]` excludes `\"the\"`). `None` means no filtering. (`stopwords.DEFAULT_STOPWORDS` exists for callers who want a standard list, but it is **not** applied by default.)\n* Empty text returns `[]`.\n",
+  "editable": [
+    "wordfreq.py"
+  ],
+  "timeout_s": 10
+}

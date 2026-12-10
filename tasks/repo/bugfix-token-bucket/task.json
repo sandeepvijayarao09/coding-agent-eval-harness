@@ -1,0 +1,12 @@
+{
+  "id": "bugfix-token-bucket",
+  "kind": "repo",
+  "category": "bugfix",
+  "difficulty": "medium",
+  "title": "Token bucket over-refills and lets bursts through",
+  "prompt": "**Bug: `TokenBucket` lets far more requests through than configured**\n\n`ratelimit.TokenBucket(rate, capacity, clock=time.monotonic)` should implement a classic token bucket, but after an idle period it allows huge bursts, and calling `available()` repeatedly makes tokens appear out of thin air. `clock` is a zero-argument callable returning seconds (tests use `clock.FakeClock`, which can also be `set()` to an earlier time).\n\nIntended behaviour:\n\n* The bucket starts **full** (`capacity` tokens). `rate` and `capacity` must be > 0, else `ValueError`.\n* Tokens accrue continuously at `rate` tokens per second of elapsed clock time, but the bucket never holds more than `capacity`. Elapsed time is measured from the previous refill, so asking several times at the same instant adds nothing. If the clock goes **backwards**, treat the elapsed time as 0 (no tokens are added or removed) and measure later elapsed time from that new, earlier reading (e.g. drained at t=100, read at t=102 -> 2 tokens, clock set to t=50 -> still 2, then t=51 -> 3).\n* `available()` returns the current number of tokens as a `float`.\n* `try_acquire(n=1)` refills, then if at least `n` tokens are available it removes them and returns `True`; otherwise it returns `False` and leaves the tokens untouched.\n* `wait_time(n=1)` returns how many seconds from now until `n` tokens will be available (`0.0` if they already are), computed as `(n - tokens) / rate`. It does not consume anything.\n* For `try_acquire` and `wait_time`, `n` must satisfy `0 < n <= capacity`, else `ValueError`.\n\n`keyed.KeyedLimiter` builds one bucket per key and should behave correctly once the bucket is fixed.\n",
+  "editable": [
+    "ratelimit.py"
+  ],
+  "timeout_s": 10
+}

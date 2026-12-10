@@ -1,0 +1,12 @@
+{
+  "id": "bugfix-lru-ttl-cache",
+  "kind": "repo",
+  "category": "bugfix",
+  "difficulty": "medium",
+  "title": "TTLCache evicts the wrong entries",
+  "prompt": "**Bug: `TTLCache` evicts hot keys and keeps stale ones**\n\n`cache.TTLCache(capacity, ttl, clock=time.monotonic)` is meant to be an LRU cache whose entries also expire `ttl` seconds after they were stored. `clock` is a zero-argument callable returning the current time in seconds (tests use `clock.FakeClock`). We are seeing three problems in production:\n\n1. Reading a key with `get` does not protect it from eviction - frequently read keys are evicted as if they were never used.\n2. Entries are still returned at exactly `ttl` seconds after being stored.\n3. Overwriting a key that is already in a full cache evicts some *other* key.\n\nIntended semantics (please make the code match this exactly):\n\n* An entry stored at time `t` is **expired** once `clock() - t >= ttl`. Expired entries are never returned and do not count towards `len()`.\n* `get(key, default=None)` returns the value of a live entry and marks it most-recently used. It does **not** extend its TTL. For a missing or expired key it returns `default` (and drops the expired entry).\n* `set(key, value)` stores the value with a fresh timestamp (restarting its TTL) and marks the key most-recently used. Updating an existing key never evicts anything.\n* When `set` inserts a **new** key and the cache already holds `capacity` entries, expired entries are purged first; only if the cache is still full is the least-recently-used entry evicted.\n* `key in cache` reports whether a live entry exists and does **not** change recency.\n* `len(cache)` is the number of live entries.\n* The constructor raises `ValueError` if `capacity < 1` or `ttl <= 0`.\n",
+  "editable": [
+    "cache.py"
+  ],
+  "timeout_s": 10
+}

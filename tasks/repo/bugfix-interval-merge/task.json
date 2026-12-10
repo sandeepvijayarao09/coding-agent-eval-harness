@@ -1,0 +1,12 @@
+{
+  "id": "bugfix-interval-merge",
+  "kind": "repo",
+  "category": "bugfix",
+  "difficulty": "easy",
+  "title": "merge() returns overlapping intervals for unsorted input",
+  "prompt": "**Bug: `intervals.merge` produces wrong results**\n\n`merge(intervals)` is supposed to collapse a collection of closed integer intervals `(start, end)` into the minimal sorted list of disjoint intervals, but:\n\n* it assumes the input is already sorted - `merge([(5, 7), (1, 3), (2, 4)])` should be `[(1, 4), (5, 7)]`;\n* intervals that merely touch are not merged - `merge([(1, 2), (2, 3)])` should be `[(1, 3)]` (an interval starting exactly where the previous one ends is merged; `(1, 2), (3, 4)` stay separate);\n* an interval fully contained in the previous one shrinks the result - `merge([(1, 10), (2, 3)])` should be `[(1, 10)]`.\n\nContract for `merge`:\n\n* Accepts any iterable of 2-item sequences (tuples or lists). Returns a new list of `(start, end)` **tuples** sorted by start; `[]` for empty input. Point intervals like `(3, 3)` are valid.\n* Raises `ValueError` if any interval has `start > end`.\n* Must not mutate the input list.\n\n`stats.total_covered` is built on `merge` and should report the right totals once `merge` is fixed.\n",
+  "editable": [
+    "intervals.py"
+  ],
+  "timeout_s": 10
+}

@@ -1,0 +1,12 @@
+{
+  "id": "bugfix-text-wrap",
+  "kind": "repo",
+  "category": "bugfix",
+  "difficulty": "hard",
+  "title": "wrap() overflows the width and miscounts line length",
+  "prompt": "**Bug: `wrap.wrap` produces lines that are too long (and sometimes wraps too early)**\n\n`wrap(text, width)` is our replacement for `textwrap.wrap` in the CLI help formatter. Users reported:\n\n* A line that would be **exactly** `width` characters is wrapped one word early: `wrap(\"aaa bbb\", 7)` returns `['aaa', 'bbb']` instead of `['aaa bbb']`.\n* Words longer than `width` (URLs, hashes) produce lines longer than `width`.\n* Double spaces, tabs and newlines in the input leak into the output.\n\nRequired behaviour of `wrap(text, width)`, which returns a list of lines (no trailing newlines):\n\n* `width` must be an `int` >= 1, otherwise `ValueError`.\n* Words are the maximal runs of non-whitespace characters (any Unicode whitespace separates words, exactly like `str.split()` with no arguments). In the output, words on the same line are joined by a single space; lines never start or end with a space. Empty or whitespace-only text gives `[]`.\n* Length is measured with `len()` (code points).\n* Greedy filling: a word is appended to the current line if `len(line) + 1 + len(word) <= width`; otherwise the current line is finished and the word starts a new line.\n* A word longer than `width` is never placed after other words: the current line (if any) is finished first, then the word is cut into chunks of exactly `width` characters, each on its own line, and the final (shorter or equal) chunk becomes the current line - following words may be appended to it using the normal rule. Example: `wrap(\"abcdefg x\", 3) == ['abc', 'def', 'g x']`.\n* Consequently no output line is ever longer than `width`.\n\n`paragraphs.wrap_paragraphs` and `paragraphs.fill` delegate to `wrap` and need no changes themselves.\n",
+  "editable": [
+    "wrap.py"
+  ],
+  "timeout_s": 10
+}

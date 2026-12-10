@@ -1,0 +1,12 @@
+{
+  "id": "feature-toposort-cycle",
+  "kind": "repo",
+  "category": "feature",
+  "difficulty": "hard",
+  "title": "Deterministic topological sort with cycle reporting",
+  "prompt": "**Feature request: make `toposort` deterministic and report cycles**\n\nOur build scheduler uses `graph.Graph` (an edge `u -> v` added with `add_edge(u, v)` means *u must run before v*) and `toposort.toposort(graph)`. Today it has two problems: when the graph contains a cycle it silently returns a partial order, and the order among independent nodes depends on set iteration order, so build logs differ from run to run.\n\nPlease change `toposort.py` as follows (do not change `graph.py`):\n\n1. **`toposort(graph)`** returns a list of all nodes such that for every edge `u -> v`, `u` comes before `v`. Among the nodes that are ready at any moment (all predecessors already emitted), always emit the **smallest** one by natural ordering (`<`; all nodes of a graph are mutually comparable, e.g. all `str` or all `int`). Example: edges `b->c`, `a->c` and an isolated node `d` give `['a', 'b', 'c', 'd']`; a single edge `c->a` plus isolated `b` gives `['b', 'c', 'a']`.\n2. **`class CycleError(ValueError)`** with an attribute `cycle`.\n3. **`find_cycle(graph)`** returns `None` for an acyclic graph, otherwise one cycle as a list `[n0, n1, ..., nk, n0]`: consecutive elements are edges of the graph, the first and last element are the same node, and `n0..nk` are pairwise distinct. A self-loop `a -> a` is reported as `['a', 'a']`. Any cycle satisfying this is acceptable.\n4. When the graph has a cycle, `toposort` raises `CycleError` whose `.cycle` is such a list (and whose message mentions it).\n\nGraphs can be large: both functions must work on chains/cycles of 10,000+ nodes, so do not rely on Python recursion.\n",
+  "editable": [
+    "toposort.py"
+  ],
+  "timeout_s": 10
+}

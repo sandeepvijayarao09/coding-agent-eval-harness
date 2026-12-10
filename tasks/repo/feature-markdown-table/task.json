@@ -1,0 +1,13 @@
+{
+  "id": "feature-markdown-table",
+  "kind": "repo",
+  "category": "feature",
+  "difficulty": "medium",
+  "title": "Column alignment and pipe escaping for the Markdown table renderer",
+  "prompt": "**Feature request: `render_table(..., align=...)` and safe pipes**\n\n`table.render_table(headers, rows)` renders a GitHub-flavoured Markdown table with padded columns. We need two additions.\n\n### 1. Column alignment\nAdd a keyword argument `align=None`.\n\n* `align=None` (the default) must produce exactly the current output.\n* Otherwise `align` is a list with one entry per column; each entry is `\"left\"`, `\"right\"`, `\"center\"` or `None` (`None` = default behaviour for that column). A list of the wrong length, or any other value, raises `ValueError`.\n* Column width `w` is computed as today: the maximum length (`len()`) of the header and every cell in the column, and at least 3.\n* Cell padding (header cells included): `left` and `None` pad on the right (`ljust`), `right` pads on the left (`rjust`), `center` puts `(w - len(cell)) // 2` spaces on the left and the rest on the right (do **not** use `str.center`, its tie-breaking differs).\n* Separator row cell for a column of width `w`: `None` -> `\"-\" * w` (as today); `left` -> `\":\" + \"-\" * (w - 1)`; `right` -> `\"-\" * (w - 1) + \":\"`; `center` -> `\":\" + \"-\" * (w - 2) + \":\"`.\n\n### 2. Escape pipes\nA `|` inside a cell or header currently breaks the table. Every `|` in a cell's text must be written as `\\|`. Escaping happens on the cell text (after the existing `cells.to_cell` conversion) **before** widths are computed, so the escaped text is what gets measured and padded.\n\nEverything else (`to_cell` conversion of `None`/`bool`/other values, the `| a | b |` line format, `\\n` between lines with no trailing newline, `ValueError` for rows with the wrong number of cells) stays as it is.\n\nExample:\n```python\nrender_table([\"Item\", \"Qty\"], [[\"apple\", 3], [\"kiwi\", 12]], align=[\"left\", \"right\"])\n```\n```\n| Item  | Qty |\n| :---- | --: |\n| apple |   3 |\n| kiwi  |  12 |\n```\n",
+  "editable": [
+    "table.py",
+    "cells.py"
+  ],
+  "timeout_s": 10
+}

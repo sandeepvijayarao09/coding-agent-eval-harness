@@ -1,0 +1,12 @@
+{
+  "id": "bugfix-roman-numerals",
+  "kind": "repo",
+  "category": "bugfix",
+  "difficulty": "easy",
+  "title": "Roman numeral parser accepts non-canonical numerals",
+  "prompt": "**Bug: `roman.from_roman` is not strict, and `to_roman(0)` returns an empty string**\n\nThe `roman` module is documented as *strict*, but:\n\n* `from_roman(\"IIII\")` returns 4, `from_roman(\"VV\")` returns 10 and `from_roman(\"IC\")` returns 99 - all of these must be rejected.\n* `from_roman(\"\")` returns 0 and lowercase input like `\"xiv\"` is accepted.\n* `to_roman(0)` returns `\"\"` instead of raising.\n\nRequired behaviour:\n\n* `to_roman(n)`: `n` must be an `int` (a `bool` is not accepted) else `TypeError`; it must be in `1..3999` else `ValueError`. Returns the canonical (standard subtractive) numeral, e.g. `1994 -> \"MCMXCIV\"`, `3999 -> \"MMMCMXCIX\"`.\n* `from_roman(s)`: `s` must be a `str` else `TypeError`. Only the uppercase symbols `I V X L C D M` are valid. A string is accepted **only if it is the canonical numeral of some value in 1..3999** - i.e. `to_roman(from_roman(s)) == s` always holds for accepted input. Everything else (empty string, lowercase, repeated `V/L/D`, more than three `I/X/C/M` in a row, invalid subtractive pairs like `IC`, `IL`, `XM`, `VX`, `IIX`, `MMMM`, ...) raises `ValueError`.\n\n`convert.convert` dispatches to these two functions and should work unchanged once they are fixed.\n",
+  "editable": [
+    "roman.py"
+  ],
+  "timeout_s": 10
+}

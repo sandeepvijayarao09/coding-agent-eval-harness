@@ -1,0 +1,12 @@
+{
+  "id": "feature-retry-backoff",
+  "kind": "repo",
+  "category": "feature",
+  "difficulty": "medium",
+  "title": "Exponential backoff with cap and seeded jitter for retry()",
+  "prompt": "**Feature request: backoff between attempts in `retry.retry`**\n\n`retry(func, attempts=3, exceptions=(Exception,))` currently re-calls `func` immediately after a failure, which hammers flaky services. Please add backoff with these new keyword arguments (all optional, existing calls must behave exactly as before - with the defaults the computed delay is `0.0`):\n\n```python\nretry(func, attempts=3, exceptions=(Exception,), base_delay=0.0, factor=2.0,\n      max_delay=None, jitter=0.0, sleep=time.sleep, rng=None)\n```\n\n* `func` is called with no arguments up to `attempts` times; its first successful return value is returned. `attempts < 1` raises `ValueError`.\n* Only exceptions that are instances of `exceptions` are retried. Any other exception propagates immediately (no sleep, no further attempts). If every attempt fails, the exception from the **last** attempt is re-raised.\n* Before retry number `k` (`k = 1` for the second call, `k = 2` for the third, ...) call `sleep(delay)` exactly once, where:\n  1. `delay = base_delay * factor ** (k - 1)`\n  2. if `max_delay` is not `None`: `delay = min(delay, max_delay)`\n  3. if `jitter > 0`: `delay = delay * (1 - jitter * rng.random())`\n  `sleep` is called before every retry (even when the delay is `0.0`) and never after the final failed attempt or after a success.\n* `jitter` must be in `[0, 1]`, otherwise `ValueError`. `rng` is any object with a `random()` method (e.g. `random.Random(seed)`); when it is `None` the module-level `random` functions are used. `rng.random()` is called exactly once per retry, and only when `jitter > 0`.\n* `base_delay < 0`, `factor < 1` or a negative `max_delay` raise `ValueError`. All argument validation happens before `func` is called for the first time.\n\n`decorators.retrying(**options)` forwards its options to `retry` and should support the new arguments automatically.\n",
+  "editable": [
+    "retry.py"
+  ],
+  "timeout_s": 10
+}

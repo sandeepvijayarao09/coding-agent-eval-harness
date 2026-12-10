@@ -1,0 +1,12 @@
+{
+  "id": "bugfix-csv-quoted-fields",
+  "kind": "repo",
+  "category": "bugfix",
+  "difficulty": "medium",
+  "title": "CSV line parser mishandles doubled quotes and trailing empty fields",
+  "prompt": "**Bug: `csvline.parse_line` / `format_line` break on quoted fields**\n\nWe parse single CSV records with our own tiny module (`csvline.py`) instead of the `csv` module, and a few exports are coming out corrupted:\n\n* `parse_line('\"say \"\"hi\"\"\",x')` raises `CsvError` instead of returning `['say \"hi\"', 'x']`.\n* `parse_line('a,b,')` returns `['a', 'b']` - the trailing empty field is lost.\n* `format_line(['say \"hi\"'])` produces `\"say \"hi\"\"`, which can't be parsed back.\n\nExpected behaviour of `parse_line(line, delimiter=\",\")` (returns a list of `str`, `line` has no line terminator):\n\n* Fields are separated by the (single-character) delimiter. A line with N delimiters outside quotes always has N+1 fields, so `''` -> `['']`, `','` -> `['', '']`, `'a,,b'` -> `['a', '', 'b']`, `'a,'` -> `['a', '']`.\n* A field that **starts** with `\"` is quoted: it runs until the closing quote, may contain the delimiter, and `\"\"` inside it stands for one literal `\"`. `'\"\"'` is an empty field.\n* After a closing quote the next character must be the delimiter or the end of the line; anything else raises `errors.CsvError`. A quoted field with no closing quote also raises `CsvError`.\n* Unquoted fields are taken verbatim - whitespace is preserved and a `\"` that is not at the start of the field is an ordinary character (`'a\"b,c'` -> `['a\"b', 'c']`).\n\n`format_line(fields, delimiter=\",\")` must produce a line that `parse_line` turns back into the same list: a field is wrapped in quotes when it contains the delimiter, a `\"`, `\\n` or `\\r`, and every `\"` inside a quoted field is doubled. Other fields are written as-is.\n",
+  "editable": [
+    "csvline.py"
+  ],
+  "timeout_s": 10
+}

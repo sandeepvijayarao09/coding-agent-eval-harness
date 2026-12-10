@@ -1,0 +1,13 @@
+{
+  "id": "feature-expr-evaluator",
+  "kind": "repo",
+  "category": "feature",
+  "difficulty": "medium",
+  "title": "Add ** and % operators to the expression evaluator",
+  "prompt": "**Feature request: power (`**`) and modulo (`%`) in `evaluator.evaluate`**\n\n`evaluator.evaluate(text)` evaluates arithmetic expressions with numbers, `+ - * /`, unary minus and parentheses, following the same rules as Python. We need two more operators, again with **exactly Python's semantics** for the result:\n\n* `**` - exponentiation. It binds tighter than `*`, `/`, `%` and tighter than a unary minus on its **left** (`-2 ** 2 == -4`), the right operand may itself start with unary minus (`2 ** -1 == 0.5`, `-2 ** -2 == -0.25`), and it is **right-associative** (`2 ** 3 ** 2 == 512`). `(-2) ** 2 == 4`.\n* `%` - modulo with the same precedence as `*` and `/`, left-associative (`10 % 4 * 3 == 6`, `2 * 7 % 4 == 2`), using Python's sign rules (`-7 % 3 == 2`, `7 % -3 == -2`). `x % 0` raises `ZeroDivisionError` (just like `/` by zero already does).\n\n`**` is a single token: whitespace inside it (`2 * * 3`) is a syntax error, as is a dangling operator (`2 **`, `% 3`). Syntax errors raise `tokenizer.ExprError` (a `ValueError` subclass) as today. Integer arithmetic stays integer (`2 ** 10 == 1024` is an `int`), `/` still returns a float, and everything that works today must keep working.\n\nGrammar for reference (lowest to highest precedence):\n```\nexpr   := term ((\"+\" | \"-\") term)*\nterm   := unary ((\"*\" | \"/\" | \"%\") unary)*\nunary  := \"-\" unary | power\npower  := primary (\"**\" unary)?\nprimary:= NUMBER | \"(\" expr \")\"\n```\n",
+  "editable": [
+    "tokenizer.py",
+    "evaluator.py"
+  ],
+  "timeout_s": 10
+}

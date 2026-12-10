@@ -1,0 +1,12 @@
+{
+  "id": "bugfix-money-split",
+  "kind": "repo",
+  "category": "bugfix",
+  "difficulty": "hard",
+  "title": "Money splitting loses or misplaces cents",
+  "prompt": "**Bug: `money.split_even` and `money.allocate` give the extra cents to the wrong people (and lose them for refunds)**\n\nThe billing service splits amounts with `money.py`. Several invoices came out wrong:\n\n* `split_even(\"10.00\", 3)` returns `[3.33, 3.33, 3.34]`, but our policy is that the **first** parts receive the leftover units: `[3.34, 3.33, 3.33]`.\n* For negative amounts (refunds) the shares don't add up: `split_even(\"-1.00\", 3)` returns three `-0.33`s (total `-0.99`). It must be `[-0.34, -0.33, -0.33]`.\n* `allocate(\"100\", [1, 1, 1])` gives the extra cent to the last part instead of the first.\n\nExact rules (all amounts are `decimal.Decimal`; `places` is the number of decimal places, default 2, so the smallest unit is `10 ** -places`):\n\n**Input amounts** go through `validation.to_decimal`: `int`, `str` and `Decimal` are accepted, `float` (and `bool`) raise `TypeError`, and an amount with more decimal places than `places` (e.g. `\"1.005\"` with places=2) raises `ValueError`. Leave that module as it is.\n\n**`split_even(amount, n, places=2)`** - `n` must be >= 1, else `ValueError`. Every share is first the exact quotient `amount / n` truncated toward zero to `places`. The leftover `amount - n * base` is a whole number `k` of units (negative for negative amounts); the first `|k|` shares each get one extra unit with the sign of the amount. Example: `split_even(\"0.02\", 3) == [0.01, 0.01, 0.00]`, `split_even(10, 4, places=0) == [3, 3, 2, 2]`.\n\n**`allocate(amount, weights, places=2)`** - proportional split using the largest-remainder method. `weights` are non-negative ints or Decimals; an empty list, a negative weight, or all-zero weights raise `ValueError`. Work on `abs(amount)`: each raw share is `abs(amount) * w / sum(weights)`, the share is that value truncated to `places`, and the units still missing are handed out one each to the parts with the **largest discarded remainder** (`raw - truncated`); ties go to the **lower index** first. Finally apply the sign of `amount` to every share. A zero weight always gets zero. Example: `allocate(\"1.00\", [1, 2]) == [0.33, 0.67]`.\n\nBoth functions return a list of `Decimal`s quantized to `places` (e.g. exponent `-2` for places=2) whose sum is exactly `amount`.\n",
+  "editable": [
+    "money.py"
+  ],
+  "timeout_s": 10
+}

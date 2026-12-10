@@ -1,0 +1,12 @@
+{
+  "id": "feature-dict-diff",
+  "kind": "repo",
+  "category": "feature",
+  "difficulty": "medium",
+  "title": "Implement diff() and apply_diff() for nested dicts",
+  "prompt": "**Feature request: structural diff for nested config dicts**\n\n`report.render_changes` already knows how to print a list of changes, and `paths.format_path` formats key paths, but `diff.diff` and `diff.apply_diff` are still stubs. Please implement them in `diff.py`.\n\n### `diff(old, new) -> list`\nCompares two dicts and returns a list of change tuples `(op, path, old_value, new_value)`:\n\n* `op` is `\"add\"` (key only in `new`; `old_value` is `None`), `\"remove\"` (key only in `old`; `new_value` is `None`) or `\"change\"` (key in both, values differ).\n* `path` is a **tuple** of keys from the root, e.g. `(\"db\", \"port\")`.\n* When the values under a key are dicts on **both** sides, recurse into them instead of reporting a change. Everything else (lists, scalars, a dict on one side only) is compared with `==` as a leaf and reported as a single `\"change\"` at that key if unequal (so `1` vs `1.0` is not a change).\n* Order is deterministic, depth-first: at every level first walk the keys of `old` in their insertion order (emitting `remove`/`change`, or recursing in place), then the keys that exist only in `new`, in `new`'s insertion order (emitting `add`).\n* Neither input is modified. Identical inputs give `[]`.\n\n### `apply_diff(old, changes) -> dict`\nReturns a **new** dict (deep copy; `old` and its nested dicts/lists must not be mutated, and values taken from the changes are deep-copied too, so mutating the result never affects `old`, `new` or the change list) with the changes applied in order: `add`/`change` set `path` to `new_value`, `remove` deletes `path`. Parent dicts along the path must already exist; if one is missing, or a `remove` targets a missing key, raise `KeyError`. An unknown `op` raises `ValueError`. For any two dicts, `apply_diff(a, diff(a, b)) == b`.\n",
+  "editable": [
+    "diff.py"
+  ],
+  "timeout_s": 10
+}
