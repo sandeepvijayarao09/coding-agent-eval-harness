@@ -96,8 +96,9 @@ export function wilsonCI(k: number, n: number, z = 1.96): CI {
 
 // ---------- runs ----------
 
-export function runLabel(run: Pick<Run, 'agent' | 'model'>): string {
-  return `${run.agent} · ${run.model}`;
+export function runLabel(run: Pick<Run, 'agent' | 'model'> & { run_id?: string }): string {
+  // Two runs can share an agent + model (e.g. two samples), so prefer the unique run id.
+  return run.run_id ? `${run.run_id} · ${run.model}` : `${run.agent} · ${run.model}`;
 }
 
 export function runById(data: Pick<RunsData, 'runs'>, id: string): Run | undefined {

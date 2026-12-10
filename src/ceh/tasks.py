@@ -5,6 +5,8 @@ Two task kinds share one dataclass:
 * ``repo``: a small starting repository, an issue-style prompt, visible tests (shown to the agent) and hidden
   tests (never shown). The agent returns new contents for files in ``editable``. Graded by running every
   test function in the sandbox; pass = all hidden and visible tests pass. Layout: ``tasks/repo/<id>/``.
+* ``stdio``: a contest problem; the program reads stdin and writes stdout. Graded by comparing
+  whitespace-separated tokens of stdout outside the sandbox (``tasks/contest/*.jsonl``).
 * ``function``: write one function (HumanEval+-style). Visible = a few examples with expected outputs;
   hidden = many inputs whose expected outputs stay outside the sandbox. Graded by output comparison.
   Stored as one JSONL file built by ``ceh build-humaneval``.
@@ -80,7 +82,7 @@ def load_suite(root: Path, ids: list[str] | None = None, categories: list[str] |
     for d in sorted((root / "repo").glob("*/")):
         if (d / "task.json").exists():
             tasks.append(load_repo_task(d))
-    for f in sorted((root / "function").glob("*.jsonl")):
+    for f in sorted(root.glob("*/*.jsonl")):
         tasks.extend(load_function_tasks(f))
     if ids:
         want = set(ids)

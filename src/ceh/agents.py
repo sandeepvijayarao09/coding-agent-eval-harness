@@ -30,6 +30,13 @@ SYSTEM_FUNCTION = (
     "only, include the imports you need) that defines the function. No explanations."
 )
 
+SYSTEM_STDIO = (
+    "You are a strong competitive programmer. You cannot run code. Solve the problem with a complete Python 3.12 "
+    "program (standard library only) that reads from standard input and writes to standard output. It must be "
+    "fast enough for the stated limits in CPython. Reply with ONE fenced ```python block containing the whole "
+    "program. No explanations."
+)
+
 _FENCE_RE = re.compile(r"^```([^\n`]*)$")
 
 
@@ -59,6 +66,8 @@ def parse_python_block(text: str) -> str:
 
 
 def render_prompt(task: Task) -> str:
+    if task.kind == "stdio":
+        return "Solve this programming problem.\n\n" + task.prompt.strip() + "\n"
     if task.kind == "function":
         return ("Implement this function so that it satisfies its docstring.\n\n```python\n" + task.prompt +
                 "\n```\n")
@@ -72,7 +81,7 @@ def render_prompt(task: Task) -> str:
 
 
 def extract(task: Task, text: str) -> dict[str, str]:
-    if task.kind == "function":
+    if task.kind in ("function", "stdio"):
         return {"solution.py": parse_python_block(text)}
     return parse_file_blocks(text)
 
@@ -100,7 +109,7 @@ class OracleAgent(Agent):
     name = "oracle"
 
     async def solve(self, task: Task) -> Attempt:
-        if task.kind == "function":
+        if task.kind in ("function", "stdio"):
             return Attempt({"solution.py": task.reference}, model="reference")
         return Attempt(dict(task.solution), model="reference")
 
@@ -111,6 +120,8 @@ class NullAgent(Agent):
     async def solve(self, task: Task) -> Attempt:
         if task.kind == "function":
             return Attempt({"solution.py": task.prompt + "    raise NotImplementedError\n"}, model="none")
+        if task.kind == "stdio":
+            return Attempt({"solution.py": "pass\n"}, model="none")
         return Attempt({}, model="none")
 
 
@@ -122,7 +133,7 @@ class ClaudeAgent(Agent):
             raise ValueError("repair rounds need an executor to run visible tests")
 
     async def solve(self, task: Task) -> Attempt:
-        system = SYSTEM_FUNCTION if task.kind == "function" else SYSTEM_REPO
+        system = {"function": SYSTEM_FUNCTION, "stdio": SYSTEM_STDIO}.get(task.kind, SYSTEM_REPO)
         prompt = render_prompt(task)
         att = Attempt({})
         r = await self.llm.complete(self.model, system, prompt, tag=task.id)
@@ -143,7 +154,7 @@ class ClaudeAgent(Agent):
             self._account(att, r)
             new = extract(task, r.text)
             if new:
-                att.candidate = new if task.kind == "function" else {**att.candidate, **new}
+                att.candidate = new if task.kind in ("function", "stdio") else {**att.candidate, **new}
             att.repair_rounds = rnd + 1
             att.transcript.append({"role": "assistant", "text": r.text})
         return att

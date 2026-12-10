@@ -190,6 +190,22 @@ def _run_repo(p, work):
     return {"tests": tests, "files": files}
 
 
+def _run_stdio(p, work):
+    """Run solution.py once per input; return stdout (truncated) per run. Expected outputs stay outside."""
+    env = {"PATH": "/usr/bin:/bin", "HOME": work}
+    runs = []
+    for inp in p["inputs"]:
+        t0 = time.monotonic()
+        try:
+            r = subprocess.run([sys.executable, "-I", os.path.join(work, "solution.py")], input=inp,
+                               capture_output=True, text=True, timeout=p.get("per_test_s", 6), cwd=work, env=env)
+            runs.append({"rc": r.returncode, "stdout": r.stdout[:65536], "stderr_tail": r.stderr[-300:],
+                         "ms": round((time.monotonic() - t0) * 1000, 1)})
+        except subprocess.TimeoutExpired:
+            runs.append({"rc": "timeout", "stdout": "", "ms": round((time.monotonic() - t0) * 1000, 1)})
+    return {"runs": runs}
+
+
 def main():
     t0 = time.monotonic()
     p = json.loads(sys.stdin.read())
@@ -203,6 +219,8 @@ def main():
         for rel, content in p.get("tests", {}).items():
             _safe_write(work, rel, content)
         res = _run_repo(p, work)
+    elif p["mode"] == "stdio":
+        res = _run_stdio(p, work)
     elif p["mode"] == "exec":  # used by the isolation suite: run one script, return its output
         _safe_write(work, "_probe.py", p["script"])
         try:

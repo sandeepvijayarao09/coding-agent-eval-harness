@@ -1,0 +1,5 @@
+{"run": "sonnet", "executor": "cellblock", "sandbox_limit": 1, "gradings": 107, "wall_s": 11.285, "gradings_per_hour": 34133, "p50_ms": 68.0, "p95_ms": 165.9, "mismatches": 0, "mismatched_tasks": [], "killed": 0}
+{"run": "sonnet", "executor": "cellblock", "sandbox_limit": 2, "gradings": 107, "wall_s": 5.283, "gradings_per_hour": 72914, "p50_ms": 67.7, "p95_ms": 145.3, "mismatches": 0, "mismatched_tasks": [], "killed": 0}
+{"run": "sonnet", "executor": "cellblock", "sandbox_limit": 4, "gradings": 107, "wall_s": 2.98, "gradings_per_hour": 129272, "p50_ms": 72.8, "p95_ms": 169.2, "mismatches": 0, "mismatched_tasks": [], "killed": 0}
+{"run": "sonnet", "executor": "cellblock", "sandbox_limit": 8, "gradings": 107, "wall_s": 2.729, "gradings_per_hour": 141154, "p50_ms": 141.2, "p95_ms": 346.7, "mismatches": 0, "mismatched_tasks": [], "killed": 0}
+{"run": "sonnet", "executor": "cellblock", "sandbox_limit": 4, "gradings": 535, "wall_s": 15.664, "gradings_per_hour": 122958, "p50_ms": 80.5, "p95_ms": 199.7, "mismatches": 0, "mismatched_tasks": [], "killed": 0}

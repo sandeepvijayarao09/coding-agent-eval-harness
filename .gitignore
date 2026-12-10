@@ -9,3 +9,4 @@ web/.next/
 web/out/
 *.egg-info/
 .pytest_cache/
+web/tsconfig.tsbuildinfo

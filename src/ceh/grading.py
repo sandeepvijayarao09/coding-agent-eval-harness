@@ -31,7 +31,7 @@ class Verdict:
 
 def apply_candidate(task: Task, candidate: dict[str, str]) -> tuple[dict[str, str], list[str]]:
     """Overlay candidate files on the task's starting files. Non-editable paths are rejected (returned)."""
-    if task.kind == "function":
+    if task.kind in ("function", "stdio"):
         return {"solution.py": candidate.get("solution.py", "")}, [p for p in candidate if p != "solution.py"]
     files = dict(task.files)
     rejected = []
@@ -61,7 +61,34 @@ async def grade(task: Task, candidate: dict[str, str], ex: Executor, which: str 
     nonce = secrets.token_hex(16)
     if task.kind == "function":
         return await _grade_function(task, files, ex, nonce, which)
+    if task.kind == "stdio":
+        return await _grade_stdio(task, files, ex, nonce, which)
     return await _grade_repo(task, files, ex, nonce, which)
+
+
+async def _grade_stdio(task, files, ex, nonce, which) -> Verdict:
+    vis_inputs = [io["args"] for io in task.visible_io]
+    inputs = vis_inputs + (task.hidden_inputs if which == "hidden" else [])
+    expected = [io["expected"] for io in task.visible_io] + (task.hidden_expected if which == "hidden" else [])
+    payload = {"mode": "stdio", "nonce": nonce, "files": files, "inputs": inputs, "per_test_s": task.timeout_s}
+    r = await ex.run(payload, timeout_s=task.timeout_s * len(inputs) + 10)
+    vis_n, hid_n = len(vis_inputs), len(inputs) - len(vis_inputs)
+    if not r.ok:
+        return Verdict(False, 0, hid_n, 0, vis_n, r.wall_ms, r.killed_by, error=_infra_error(r), report=r.report)
+    runs = r.result.get("runs") or []
+    oks, failures = [], []
+    for i, (run, exp) in enumerate(zip(runs, expected)):
+        ok = run.get("rc") == 0 and run.get("stdout", "").split() == exp.split()
+        oks.append(ok)
+        if not ok and i < vis_n:
+            why = ("timed out" if run.get("rc") == "timeout" else
+                   f"exit code {run.get('rc')}: {run.get('stderr_tail', '')[-200:]}" if run.get("rc") != 0 else
+                   f"printed {run.get('stdout', '')[:200]!r}")
+            failures.append(f"example {i + 1}: input {inputs[i][:200]!r} expected {exp[:200]!r}, but {why}")
+    oks += [False] * (len(expected) - len(oks))
+    vp, hp = sum(oks[:vis_n]), sum(oks[vis_n:])
+    passed = (vp == vis_n) if which == "visible" else (vp == vis_n and hp == hid_n)
+    return Verdict(passed, hp, hid_n, vp, vis_n, r.wall_ms, r.killed_by, failures=failures, report=r.report)
 
 
 async def _grade_repo(task, files, ex, nonce, which) -> Verdict:

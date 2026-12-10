@@ -49,7 +49,7 @@ export function RunsTable({ runs }: { runs: Run[] }) {
             <tr key={r.run_id} title={r.run_id}>
               <td>
                 <span className="swatch" style={{ background: runColor(colorIdx.get(r.run_id) ?? 0) }} />
-                {r.agent}
+                {r.run_id} <span className="muted">({r.agent})</span>
               </td>
               <td>{r.model}</td>
               <td className="num">{r.n_tasks}</td>

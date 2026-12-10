@@ -1,0 +1,51 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - name: Unit tests (local executor, no sandbox)
+        run: uv run pytest -q
+      - name: Report from committed runs regenerates
+        run: |
+          bash scripts/report.sh /tmp/summary.md /tmp/runs.json
+          diff <(grep '^|' results/summary.md) <(grep '^|' /tmp/summary.md)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dashboard tests + static build
+        working-directory: web
+        run: npm ci && npm test && npm run build
+
+  cellblock-regression-gate:
+    # Re-grades the recorded model outputs inside the real cellblock sandbox on a Linux runner,
+    # then gates a replayed run against the committed baseline. No model calls (replay mode).
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: sandeepvijayarao09/cellblock
+          path: cellblock
+      - run: sudo apt-get update && sudo apt-get install -y busybox-static
+      - run: rustup toolchain install stable --profile minimal
+      - name: Build cellblock and the Python rootfs
+        run: |
+          cd cellblock && cargo build --release && cd ..
+          sudo bash scripts/build-py-rootfs.sh /var/lib/cellblock/rootfs-py
+          echo "CELLBLOCK_BIN=$PWD/cellblock/target/release/cellblock" >> "$GITHUB_ENV"
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - name: Sandbox tests (oracle passes, escape probes contained)
+        run: CEH_EXECUTOR=cellblock uv run pytest -q tests/test_cellblock.py
+      - name: Task suite is valid inside cellblock (oracle 100%, no-op fails)
+        run: uv run ceh validate --executor cellblock
+      - name: Replay sonnet from the recorded model calls and gate it against the committed baseline
+        run: |
+          uv run ceh run --agent claude:sonnet --llm replay --executor cellblock --run-id ci-replay \
+            --db /tmp/ci.sqlite --out /tmp/ci-runs --quiet
+          uv run ceh gate --baseline results/runs/sonnet.json --candidate /tmp/ci-runs/ci-replay.json

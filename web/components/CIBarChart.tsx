@@ -42,8 +42,7 @@ export function CIBarChart({ groups, title, height = 260, barLabels = false }: P
     <svg
       className="chart"
       viewBox={`0 0 ${width} ${height}`}
-      width={width}
-      height={height}
+      style={{ width: '100%', height: 'auto', maxWidth: width }}
       role="img"
       aria-label={title}
     >

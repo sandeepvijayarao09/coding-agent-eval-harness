@@ -68,6 +68,18 @@ def cmd_build_humaneval(args) -> int:
     return 0
 
 
+def cmd_build_codecontests(args) -> int:
+    from .codecontests import build, fetch
+    raw = Path(args.raw)
+    if not raw.exists():
+        print(f"downloading CodeContests test split to {raw} ...", flush=True)
+        fetch(raw)
+    tasks = asyncio.run(build(raw, Path(args.out), _executor(args), n_tasks=args.n, max_hidden=args.max_hidden,
+                              seed=args.seed, min_rating=args.min_rating, max_rating=args.max_rating))
+    print(f"wrote {len(tasks)} contest tasks ({sum(len(t.hidden_inputs) for t in tasks)} hidden tests) to {args.out}")
+    return 0
+
+
 def cmd_run(args) -> int:
     tasks, ex = _tasks(args), _executor(args)
     llm = ClaudeCLI(LLMCache(Path(args.cache)), mode=args.llm, concurrency=args.llm_concurrency)
@@ -191,6 +203,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--plus", type=int, default=40)
     p.add_argument("--seed", type=int, default=0)
     p.set_defaults(fn=cmd_build_humaneval)
+
+    p = sub.add_parser("build-codecontests", help="build the contest slice from CodeContests (test split)")
+    common(p, tasks=False)
+    p.add_argument("--raw", default="data/raw/code_contests_test.jsonl")
+    p.add_argument("--out", default="tasks/contest/code_contests.jsonl")
+    p.add_argument("--n", type=int, default=30)
+    p.add_argument("--max-hidden", type=int, default=15)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--min-rating", type=int, default=1900)
+    p.add_argument("--max-rating", type=int, default=3600)
+    p.set_defaults(fn=cmd_build_codecontests)
 
     p = sub.add_parser("run", help="run an agent on the suite")
     common(p)

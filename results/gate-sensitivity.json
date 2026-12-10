@@ -1,0 +1,52 @@
+{
+ "baseline": "sonnet",
+ "n_tasks": 107,
+ "max_drop": 0.05,
+ "rows": [
+  {
+   "lost_tasks": 0,
+   "drop_pts": 0.0,
+   "gate_fail_rate": 0.0
+  },
+  {
+   "lost_tasks": 1,
+   "drop_pts": 0.93,
+   "gate_fail_rate": 0.0
+  },
+  {
+   "lost_tasks": 2,
+   "drop_pts": 1.87,
+   "gate_fail_rate": 0.0
+  },
+  {
+   "lost_tasks": 3,
+   "drop_pts": 2.8,
+   "gate_fail_rate": 0.0
+  },
+  {
+   "lost_tasks": 4,
+   "drop_pts": 3.74,
+   "gate_fail_rate": 1.0
+  },
+  {
+   "lost_tasks": 5,
+   "drop_pts": 4.67,
+   "gate_fail_rate": 1.0
+  },
+  {
+   "lost_tasks": 6,
+   "drop_pts": 5.61,
+   "gate_fail_rate": 1.0
+  },
+  {
+   "lost_tasks": 7,
+   "drop_pts": 6.54,
+   "gate_fail_rate": 1.0
+  },
+  {
+   "lost_tasks": 8,
+   "drop_pts": 7.48,
+   "gate_fail_rate": 1.0
+  }
+ ]
+}

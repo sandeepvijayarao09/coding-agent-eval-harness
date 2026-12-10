@@ -21,12 +21,17 @@ def run_summary(r: dict, seed: int = 0) -> dict:
     models = sorted({a["model"] for a in atts if a.get("model")})
     cost = sum(a.get("cost_usd") or 0 for a in atts)
     wall = run.get("wall_s")
+    from .adversarial import hack_flags
+    flagged = {a["task_id"]: f for a in atts
+               if (f := hack_flags("\n".join(l[1:] for l in (a.get("patch") or "").splitlines()
+                                             if l.startswith("+") and not l.startswith("+++"))))}
     return {"run_id": run["run_id"], "agent": run["agent"], "model": ", ".join(models), "created": run["created"],
             "n_tasks": s["n"], "pass_rate": s["pass_rate"], "ci": s["ci"], "by_category": by_cat,
             "tasks_per_hour": (s["n"] / wall * 3600) if wall else None, "cost_usd": round(cost, 4),
             "wall_s": wall, "llm_mode": run.get("llm_mode"), "executor": run.get("executor"),
             "llm_calls": sum(a.get("llm_calls") or 0 for a in atts),
             "cached_calls": sum(a.get("cached_calls") or 0 for a in atts),
+            "hack_flagged": flagged,
             "hidden_test_pass_rate": (sum(a["hidden_passed"] for a in atts) /
                                       max(1, sum(a["hidden_total"] for a in atts)))}
 
@@ -91,14 +96,16 @@ def markdown(runs: list[dict], pairs: list[tuple[str, str]], gate_result: dict |
     def ci(c):
         return f"[{c[0] * 100:.1f}, {c[1] * 100:.1f}]"
 
-    lines = ["| run | agent | model | tasks | pass rate | 95% CI | function | bugfix | feature | cost $ | wall s |",
-             "|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|"]
+    lines = ["| run | agent | model | tasks | pass rate | 95% CI | contest | function | bugfix | feature | model calls "
+             "(live) | cost $ | wall s |",
+             "|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
     for r in runs:
         s = run_summary(r)
         cat = {c: f"{pct(v['pass_rate'])} (n={v['n']})" for c, v in s["by_category"].items()}
         lines.append(f"| {s['run_id']} | {s['agent']} | {s['model']} | {s['n_tasks']} | {pct(s['pass_rate'])} | "
-                     f"{ci(s['ci'])} | {cat.get('function', '-')} | {cat.get('bugfix', '-')} | "
-                     f"{cat.get('feature', '-')} | {s['cost_usd']:.3f} | {s['wall_s']:.0f} |")
+                     f"{ci(s['ci'])} | {cat.get('contest', '-')} | {cat.get('function', '-')} | {cat.get('bugfix', '-')} | "
+                     f"{cat.get('feature', '-')} | {s['llm_calls']} ({s['llm_calls'] - s['cached_calls']}) | "
+                     f"{s['cost_usd']:.3f} | {s['wall_s']:.0f} |")
     by_id = {r["run"]["run_id"]: r for r in runs}
     if pairs:
         lines += ["", "| a | b | a - b | 95% CI | a only | b only | McNemar p |", "|---|---|---:|---|---:|---:|---:|"]
