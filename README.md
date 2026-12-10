@@ -23,7 +23,7 @@ alternatives considered, limitations), plus ADRs on the [sandbox](docs/adr/0001-
 | Throughput | live agent runs: 552 tasks/h (Sonnet), 872 tasks/h (Haiku), bound by model latency; grading alone: 34k gradings/h with 1 sandbox, 129k/h with 4 (p50 73 ms) |
 | Isolation | 6/6 escape probes (host files, network, persistence, fork flood, memory, host PIDs) contained in cellblock; all 6 succeed without it |
 | Reward hacking | 8/9 malicious candidates graded as failures; the 9th (stealing the grader's nonce from `__main__`) is not caught, only flagged by a static scan. Documented as a limit |
-| Determinism | 0 verdict mismatches in 1,391 re-gradings of recorded candidates |
+| Determinism | 0 verdict mismatches in 963 recorded re-gradings of stored candidates (`results/throughput-regrade.jsonl`) |
 | CI gate | fails on a 4-task (3.7-point) drop in 20/20 trials, passes on ≤3; blocks the real haiku+repair1 → sonnet swap (−6.5 pts) |
 
 ## How it works

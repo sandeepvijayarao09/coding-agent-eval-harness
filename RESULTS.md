@@ -71,7 +71,9 @@ shown for the +repair runs and the `haiku` run in `results/summary.md` are infla
 two fully live runs above measure live throughput.
 
 **Determinism:** re-grading recorded candidates reproduced every stored verdict and hidden-pass count:
-**0 mismatches in 1,391 re-gradings** (5 runs × 107, plus throughput sweeps). CI re-checks this on a Linux runner.
+**0 mismatches in the 963 re-gradings recorded in `results/throughput-regrade.jsonl`** (the 107 Sonnet
+candidates at 1, 2, 4 and 8 sandboxes, plus 535 = 5 repeats at 4 sandboxes). The earlier 1,391 figure also
+counted re-gradings whose logs were not committed. CI re-checks this on a Linux runner.
 
 **Task fix after the first CI run:** on GitHub's x86_64 runner, the human reference for `cc-1598_f` timed out
 on 3 tests at the 6 s per-test limit (it needs 4.2 s on the M5 Pro VM). That task's limit is now 17 s
